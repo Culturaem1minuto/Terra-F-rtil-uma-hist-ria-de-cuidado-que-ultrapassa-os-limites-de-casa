@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Syne:wght@700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0B0F0A;
+  --ink: #F2EFE6;
+  --leaf: #7FB069;
+  --deep: #3A7D44;
+  --gold: #C9A86A;
+  --beige: #E8D9B8;
+  --terra: #C96F4A;
+  --green-dark: #132615;
+  --line: rgba(201, 168, 106, 0.38);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); overflow-x: clip; width: 100%; max-width: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+}
+.font-display { font-family: 'Syne', sans-serif; }
+::selection { background: var(--gold); color: #0B0F0A; }
+img { display: block; }
+
+/* Barras cinematográficas sutis — 8px em cima e embaixo, sem diminuir a foto */
+.cinematic-photo { position: relative; }
+.cinematic-photo::before,
+.cinematic-photo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: #000;
+  z-index: 2;
+  pointer-events: none;
+}
+.cinematic-photo::before { top: 0; }
+.cinematic-photo::after { bottom: 0; }
